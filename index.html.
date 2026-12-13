@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BODA SALAMA TZ</title>
+<style>
+body {
+font-family: Arial;
+background: #eef3f8;
+text-align: center;
+padding: 30px;
+}
+header {
+background: #092b62;
+color: white;
+padding: 25px;
+border-radius: 12px;
+}
+button {
+background: #159447;
+color: white;
+padding: 14px;
+border: none;
+border-radius: 8px;
+margin: 10px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>BODA SALAMA TZ</h1>
+<p>Usalama wa Abiria, Uaminifu wa Dereva</p>
+</header>
+
+<h2>Karibu kwenye mfumo wetu</h2>
+
+<button onclick="alert('Usajili wa abiria utaanza hivi karibuni')">
+Sajili Abiria
+</button>
+
+<button onclick="alert('Usajili wa dereva utaanza hivi karibuni')">
+Sajili Dereva
+</button>
+
+<p>Dodoma | Dar es Salaam | Tanzania</p>
+</body>
+  </html>
