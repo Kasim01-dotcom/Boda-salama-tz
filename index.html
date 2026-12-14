@@ -1,66 +1,158 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#092b62">
-<title>BODA SALAMA TZ - Usajili</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BODA SALAMA TZ</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#17243a;font-family:Arial,sans-serif}
-header{background:#092b62;color:white;text-align:center;padding:22px 12px}header h1{margin:0}header p{margin:8px 0 0}
-.wrap{max-width:760px;margin:18px auto;padding:0 13px}.note,.box{background:white;border:1px solid #dfe6ef;border-radius:12px;padding:16px;margin-bottom:14px}
-.note{background:#fff6d8;border-color:#eedb91;font-size:13px;line-height:1.5}h2{font-size:19px;margin:0 0 8px}
-.muted{color:#68778d;font-size:13px;line-height:1.5}label{display:block;font-weight:bold;font-size:13px;margin:13px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
-button{border:0;border-radius:8px;padding:13px 15px;font-weight:bold;cursor:pointer}.primary{background:#148447;color:white;width:100%;margin-top:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#eaf1fc;color:#1458b5;flex:1}.tab.active{background:#092b62;color:white}
-.panel{display:none}.panel.active{display:block}table{width:100%;border-collapse:collapse;font-size:12px;display:block;overflow-x:auto}
-td,th{text-align:left;padding:9px;border-bottom:1px solid #e4eaf2;white-space:nowrap}th{color:#68778d}
-footer{text-align:center;color:#778397;font-size:11px;padding:18px}
-</style></head>
+body{font-family:Arial;background:#f1f5f1;margin:0;color:#183322}
+header{background:#087b3b;color:white;text-align:center;padding:22px}
+h1{margin:0}
+main{padding:15px;max-width:600px;margin:auto}
+button{background:#087b3b;color:white;border:0;padding:12px;border-radius:6px;margin:4px;cursor:pointer}
+input,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
+.card{background:white;padding:15px;margin:12px 0;border-radius:10px}
+.tab{display:none}
+#qrcode{margin:15px auto;width:128px}
+small{color:#555}
+</style>
+</head>
 <body>
-<header><h1>ðŸ›¡ï¸ BODA SALAMA <span style="color:#ffdc21">TZ</span></h1><p>Usalama wa Abiria, Uaminifu wa Dereva</p></header>
-<main class="wrap">
-<div class="note"><b>MUHIMU â€” Toleo la majaribio:</b> Taarifa huhifadhiwa kwenye browser ya simu hii pekee. Hazitumwi kwa mmiliki, mawakala, polisi au simu nyingine. Usitumie taarifa halisi za watu mpaka mfumo wa database salama, akaunti na ruhusa uunganishwe.</div>
-<div class="tabs">
-<button class="tab active" onclick="showTab('passengers',this)">Usajili wa Abiria</button>
-<button class="tab" onclick="showTab('drivers',this)">Usajili wa Dereva</button>
+
+<header>
+<h1>🏍️ BODA SALAMA TZ</h1>
+<p>Usalama wa Abiria, Uaminifu wa Dereva</p>
+</header>
+
+<main>
+<div class="card">
+<h3>Karibu BODA SALAMA TZ</h3>
+<p>Usajili wa abiria na madereva.</p>
+<p><b>Ada ya dereva: TSh 20,000 kwa mwaka</b></p>
 </div>
-<section id="passengers" class="panel active">
-<div class="box"><h2>Usajili wa Abiria</h2><p class="muted">Jaza taarifa ili kupata namba ya utambulisho.</p>
+
+<button onclick="showTab('abiria')">Usajili wa Abiria</button>
+<button onclick="showTab('dereva')">Usajili wa Dereva</button>
+
+<section id="abiria" class="tab card">
+<h2>Usajili wa Abiria</h2>
 <form id="passengerForm">
-<label>Jina kamili</label><input id="pname" required maxlength="80" placeholder="Mfano: Amina Juma">
-<label>Namba ya simu</label><input id="pphone" required type="tel" placeholder="07XXXXXXXX">
-<button class="primary">Sajili abiria</button></form></div>
-<div class="box"><h2>Abiria waliosajiliwa kwenye simu hii</h2><div id="passengerRows" class="muted">Bado hakuna usajili.</div></div>
+<input id="pname" placeholder="Jina kamili" required>
+<input id="pphone" type="tel" placeholder="Namba ya simu" required>
+<label><input type="checkbox" id="pconsent" required style="width:auto">
+Ninakubali taarifa zangu zitumike kwa madhumuni ya huduma.</label>
+<button type="submit">Jisajili</button>
+</form>
+<div id="passengerResult"></div>
+<div id="qrcode"></div>
 </section>
-<section id="drivers" class="panel">
-<div class="box"><h2>Usajili wa Dereva</h2>
-<p class="muted">Dereva anaweza kujisajili mwenyewe, au mmiliki/wakala anaweza kumsajili.</p>
+
+<section id="dereva" class="tab card">
+<h2>Usajili wa Dereva</h2>
 <form id="driverForm">
-<label>Nani anasajili?</label><select id="registeredBy" required><option value="Dereva mwenyewe">Dereva mwenyewe</option><option value="Mmiliki">Mmiliki</option><option value="Wakala">Wakala</option></select>
-<label>Jina kamili la dereva</label><input id="dname" required maxlength="80" placeholder="Mfano: Juma Ally">
-<label>Namba ya simu ya dereva</label><input id="dphone" required type="tel" placeholder="07XXXXXXXX">
-<label>Namba ya leseni ya udereva</label><input id="license" required maxlength="40" placeholder="Namba ya leseni">
-<label>Namba ya usajili wa pikipiki</label><input id="plate" required maxlength="20" placeholder="Mfano: MC 123 ABC">
-<label>Mkoa</label><select id="region" required><option value="">Chagua mkoa</option><option>Dodoma</option><option>Dar es Salaam</option><option>Arusha</option><option>Mwanza</option><option>Morogoro</option><option>Mbeya</option><option>Iringa</option><option>Tanga</option><option>Pwani</option><option>Mwingine</option></select>
-<label>Aina ya umiliki wa pikipiki</label><select id="ownership" required><option value="">Chagua</option><option>Mtu binafsi</option><option>Kampuni</option></select>
-<label>Jina la kampuni (kama ni pikipiki ya kampuni)</label><input id="company" maxlength="80" placeholder="Jaza kama inahusika">
-<p class="muted">Ada iliyopangwa: TSh 20,000 kwa mwaka. Malipo halisi bado hayajaunganishwa kwenye demo hii.</p>
-<button class="primary">Sajili dereva</button></form></div>
-<div class="box"><h2>Madereva waliosajiliwa kwenye simu hii</h2><div id="driverRows" class="muted">Bado hakuna usajili.</div></div>
+<input id="dname" placeholder="Jina kamili la dereva" required>
+<input id="dphone" type="tel" placeholder="Namba ya simu" required>
+<input id="bike" placeholder="Namba ya usajili wa pikipiki" required>
+
+<select id="region" required>
+<option value="">Chagua mkoa</option>
+<option>Dodoma</option>
+<option>Dar es Salaam</option>
+<option>Mwingine</option>
+</select>
+
+<select id="ownership" onchange="companyField()" required>
+<option value="">Umiliki wa pikipiki</option>
+<option value="Binafsi">Binafsi</option>
+<option value="Kampuni">Kampuni</option>
+</select>
+
+<div id="companyBox" style="display:none">
+<input id="company" placeholder="Jina la kampuni">
+</div>
+
+<label><input type="checkbox" id="dconsent" required style="width:auto">
+Ninakubali taarifa zangu zitumike kwa madhumuni ya huduma.</label>
+
+<button type="submit">Jisajili</button>
+</form>
+<div id="driverResult"></div>
+<div id="driverQR"></div>
 </section>
-</main><footer>BODA SALAMA TZ Â· Mmiliki na Mwanzilishi Â· Ada ya dereva TSh 20,000 kwa mwaka</footer>
+
+<div class="card">
+<h3>TAARIFA MUHIMU</h3>
+<p>Hii ni DEMO ya majaribio. Taarifa zinahifadhiwa kwenye kivinjari cha simu hii pekee.</p>
+<p>QR Code ni ya utambulisho wa majaribio. Bado hakuna mfumo wa GPS, malipo halisi au hifadhidata ya pamoja.</p>
+</div>
+</main>
+
 <script>
-const PASS='bstz_demo_passengers_v2', DRV='bstz_demo_drivers_v1';
-function get(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
-function showTab(id,btn){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active')}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
-let ps=get(PASS),ds=get(DRV);
-document.getElementById('passengerRows').innerHTML=ps.length?'<table><tr><th>Jina</th><th>Simu</th><th>ID</th></tr>'+ps.slice().reverse().map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.id)}</td></tr>`).join('')+'</table>':'Bado hakuna usajili.';
-document.getElementById('driverRows').innerHTML=ds.length?'<table><tr><th>Jina</th><th>Simu</th><th>Pikipiki</th><th>Mkoa</th><th>ID</th><th>Aliyesajili</th></tr>'+ds.slice().reverse().map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.plate)}</td><td>${esc(x.region)}</td><td>${esc(x.id)}</td><td>${esc(x.by)}</td></tr>`).join('')+'</table>':'Bado hakuna usajili.';
+function showTab(id){
+document.querySelectorAll('.tab').forEach(x=>x.style.display='none');
+document.getElementById(id).style.display='block';
 }
-document.getElementById('passengerForm').addEventListener('submit',e=>{e.preventDefault();let a=get(PASS);a.push({name:pname.value.trim(),phone:pphone.value.trim(),id:'BSTZ-P-'+Date.now().toString(36).toUpperCase()});localStorage.setItem(PASS,JSON.stringify(a));e.target.reset();render();alert('Abiria amesajiliwa kwenye demo hii.');});
-document.getElementById('driverForm').addEventListener('submit',e=>{e.preventDefault();let a=get(DRV);a.push({by:registeredBy.value,name:dname.value.trim(),phone:dphone.value.trim(),license:license.value.trim(),plate:plate.value.trim(),region:region.value,ownership:ownership.value,company:company.value.trim(),id:'BSTZ-D-'+Date.now().toString(36).toUpperCase()});localStorage.setItem(DRV,JSON.stringify(a));e.target.reset();render();alert('Dereva amesajiliwa kwenye demo hii.');});
-render();
-</script></body></html>
+showTab('abiria');
+
+function companyField(){
+document.getElementById('companyBox').style.display=
+document.getElementById('ownership').value==='Kampuni'?'block':'none';
+}
+
+function makeID(prefix){
+return prefix+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+}
+
+document.getElementById('passengerForm').onsubmit=function(e){
+e.preventDefault();
+let id=makeID('AB');
+let person={
+id:id,
+name:document.getElementById('pname').value,
+phone:document.getElementById('pphone').value
+};
+let list=JSON.parse(localStorage.getItem('abiria')||'[]');
+list.push(person);
+localStorage.setItem('abiria',JSON.stringify(list));
+
+document.getElementById('passengerResult').innerHTML=
+'<p>Usajili umefanikiwa! ID: <b>'+id+'</b></p>';
+
+document.getElementById('qrcode').innerHTML='';
+new QRCode(document.getElementById('qrcode'),{
+text:id,width:128,height:128
+});
+this.reset();
+};
+
+document.getElementById('driverForm').onsubmit=function(e){
+e.preventDefault();
+let id=makeID('DR');
+let person={
+id:id,
+name:document.getElementById('dname').value,
+phone:document.getElementById('dphone').value,
+bike:document.getElementById('bike').value,
+region:document.getElementById('region').value,
+ownership:document.getElementById('ownership').value,
+company:document.getElementById('company').value
+};
+let list=JSON.parse(localStorage.getItem('madereva')||'[]');
+list.push(person);
+localStorage.setItem('madereva',JSON.stringify(list));
+
+document.getElementById('driverResult').innerHTML=
+'<p>Usajili umefanikiwa! ID: <b>'+id+'</b></p>'+
+'<p>Ada ya mwaka: TSh 20,000 (haijathibitishwa kulipwa).</p>';
+
+document.getElementById('driverQR').innerHTML='';
+new QRCode(document.getElementById('driverQR'),{
+text:id,width:128,height:128
+});
+this.reset();
+document.getElementById('companyBox').style.display='none';
+};
+</script>
+</body>
+</html>
