@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092b62">
+<title>BODA SALAMA TZ - Usajili wa Dereva</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#17243a;font-family:Arial,sans-serif}
+header{background:#092b62;color:white;text-align:center;padding:22px 12px}h1{margin:0;font-size:23px}header p{margin:7px 0 0}
+main{max-width:720px;margin:20px auto;padding:0 14px}.box,.note{background:white;border:1px solid #dfe6ef;border-radius:12px;padding:17px;margin-bottom:15px}.note{background:#fff6d8;border-color:#eedb91;font-size:13px;line-height:1.5}
+h2{font-size:19px;margin:0 0 8px}.muted{font-size:13px;color:#68778d;line-height:1.5}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
+button{border:0;border-radius:8px;padding:13px 15px;font-weight:bold;cursor:pointer}.primary{width:100%;background:#148447;color:white;margin-top:17px}.secondary{background:#eaf1fc;color:#1458b5;margin:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}#result{display:none;text-align:center}#qrcode{display:flex;justify-content:center;margin:17px auto}.badge{display:inline-block;background:#e8f7ee;color:#13763d;padding:6px 10px;border-radius:20px;font-size:11px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px;border-bottom:1px solid #e4eaf2}th{color:#68778d}
+footer{text-align:center;color:#778397;font-size:11px;padding:18px}@media(max-width:480px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>🛡️ BODA SALAMA <span style="color:#ffdc21">TZ</span></h1><p>Usalama wa Abiria, Uaminifu wa Dereva</p></header>
+<main>
+<div class="note"><b>Toleo la majaribio:</b> Taarifa zinahifadhiwa kwenye browser ya simu hii pekee. Hazijaunganishwa na database ya pamoja, GPS au mamlaka. Usitumie taarifa halisi za watu kabla ya kuunganisha hifadhi salama na uthibitishaji.</div>
+<section class="box">
+<h2>Usajili wa Dereva</h2><p class="muted">Jaza taarifa za msingi ili kupata kitambulisho na QR Code ya majaribio.</p>
+<form id="driverForm">
+<label for="name">Jina kamili la dereva</label><input id="name" required maxlength="80" autocomplete="name" placeholder="Mfano: Juma Ally">
+<div class="row"><div><label for="phone">Namba ya simu</label><input id="phone" type="tel" required inputmode="tel" placeholder="07XXXXXXXX"></div>
+<div><label for="region">Mkoa</label><select id="region" required><option value="">Chagua mkoa</option><option>Dodoma</option><option>Dar es Salaam</option><option>Mwingine</option></select></div></div>
+<div class="row"><div><label for="plate">Namba ya usajili wa pikipiki</label><input id="plate" required maxlength="20" placeholder="Mfano: MC 123 ABC"></div>
+<div><label for="ownership">Umiliki wa pikipiki</label><select id="ownership" required><option value="">Chagua</option><option>Binafsi</option><option>Kampuni</option></select></div></div>
+<label for="license">Namba ya leseni (hiari kwenye demo)</label><input id="license" maxlength="40" placeholder="Weka namba ya leseni">
+<button class="primary" type="submit">Sajili dereva na tengeneza QR Code</button>
+</form></section>
+<section class="box" id="result"><span class="badge">Usajili wa majaribio umefanikiwa</span><h2 style="margin-top:12px">QR Code ya Dereva</h2><div id="qrcode"></div><p id="details" class="muted"></p><p class="muted">QR ina kitambulisho cha dereva tu; haithibitishi leseni au umiliki. Uthibitishaji utaongezwa kwenye mfumo wa pamoja.</p>
+<button class="secondary" onclick="window.print()">Chapisha / Hifadhi PDF</button><button class="secondary" id="again" type="button">Sajili dereva mwingine</button></section>
+<section class="box"><h2>Madereva waliosajiliwa kwenye simu hii</h2><p class="muted">Orodha ya majaribio kwenye browser hii pekee.</p><div class="scroll"><table><thead><tr><th>Jina</th><th>Simu</th><th>Pikipiki</th><th>ID</th></tr></thead><tbody id="rows"><tr><td colspan="4">Bado hakuna usajili.</td></tr></tbody></table></div></section>
+</main>
+<footer>BODA SALAMA TZ · Mmiliki na Mwanzilishi · Ada iliyopangwa: TSh 20,000 kwa mwaka</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const KEY='bstz_demo_drivers_v1';
+function getDrivers(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function render(){const body=document.getElementById('rows'),items=getDrivers();body.innerHTML='';if(!items.length){body.innerHTML='<tr><td colspan="4">Bado hakuna usajili.</td></tr>';return}items.slice().reverse().forEach(d=>{const tr=document.createElement('tr');[d.name,d.phone,d.plate,d.id].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)})}
+document.getElementById('driverForm').addEventListener('submit',e=>{e.preventDefault();const d={id:'BSTZ-D-'+Math.random().toString(36).slice(2,10).toUpperCase(),name:document.getElementById('name').value.trim(),phone:document.getElementById('phone').value.trim(),region:document.getElementById('region').value,plate:document.getElementById('plate').value.trim().toUpperCase(),ownership:document.getElementById('ownership').value,license:document.getElementById('license').value.trim()};const list=getDrivers();list.push(d);try{localStorage.setItem(KEY,JSON.stringify(list))}catch(err){alert('Hifadhi ya simu haipatikani.');return}const qr=document.getElementById('qrcode');qr.innerHTML='';if(typeof QRCode==='undefined'){alert('QR Code haijapakia. Hakikisha internet ipo kisha jaribu tena.');return}new QRCode(qr,{text:d.id,width:210,height:210,colorDark:'#092b62',colorLight:'#ffffff'});document.getElementById('details').textContent=d.name+' · '+d.plate+' · '+d.region+' · '+d.id;document.getElementById('result').style.display='block';render();document.getElementById('result').scrollIntoView({behavior:'smooth'})});
+document.getElementById('again').addEventListener('click',()=>{document.getElementById('driverForm').reset();document.getElementById('result').style.display='none'});render();
+</script>
+</body></html>
