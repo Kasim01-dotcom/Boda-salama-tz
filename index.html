@@ -1,48 +1,19 @@
-<!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BODA SALAMA TZ</title>
+<!doctype html>
+<html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#092b62"><title>BODA SALAMA TZ - Usajili wa Abiria</title>
 <style>
-body {
-font-family: Arial;
-background: #eef3f8;
-text-align: center;
-padding: 30px;
-}
-header {
-background: #092b62;
-color: white;
-padding: 25px;
-border-radius: 12px;
-}
-button {
-background: #159447;
-color: white;
-padding: 14px;
-border: none;
-border-radius: 8px;
-margin: 10px;
-}
-</style>
-</head>
-<body>
-<header>
-<h1>BODA SALAMA TZ</h1>
-<p>Usalama wa Abiria, Uaminifu wa Dereva</p>
-</header>
-
-<h2>Karibu kwenye mfumo wetu</h2>
-
-<button onclick="alert('Usajili wa abiria utaanza hivi karibuni')">
-Sajili Abiria
-</button>
-
-<button onclick="alert('Usajili wa dereva utaanza hivi karibuni')">
-Sajili Dereva
-</button>
-
-<p>Dodoma | Dar es Salaam | Tanzania</p>
-</body>
-                                          </html>
+body{margin:0;background:#f2f5fa;color:#17243a;font-family:Arial,sans-serif}header{background:#092b62;color:white;text-align:center;padding:24px 12px}header h1{margin:0}header p{margin:8px 0 0}.wrap{max-width:700px;margin:20px auto;padding:0 14px}.note,.box{background:white;border:1px solid #dfe6ef;border-radius:12px;padding:17px;margin-bottom:15px}.note{background:#fff6d8;border-color:#eedb91;font-size:13px;line-height:1.5}h2{font-size:19px;margin:0 0 8px}.muted{color:#68778d;font-size:13px;line-height:1.5}label{display:block;font-weight:bold;font-size:13px;margin:14px 0 6px}input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}button{border:0;border-radius:8px;padding:13px 15px;font-weight:bold;cursor:pointer}.primary{background:#148447;color:white;width:100%;margin-top:16px}.secondary{background:#eaf1fc;color:#1458b5;margin:4px}#result{display:none;text-align:center}#qrcode{display:flex;justify-content:center;margin:18px auto}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:10px;border-bottom:1px solid #e4eaf2}th{color:#68778d}footer{text-align:center;color:#778397;font-size:11px;padding:18px}
+</style></head><body>
+<header><h1>ðŸ›¡ï¸ BODA SALAMA <span style="color:#ffdc21">TZ</span></h1><p>Usalama wa Abiria, Uaminifu wa Dereva</p></header>
+<main class="wrap">
+<div class="note"><b>Toleo la majaribio:</b> Taarifa zinahifadhiwa kwenye browser ya simu hii pekee. Hazionekani kwa mmiliki, polisi au simu nyingine. Usitumie taarifa halisi za watu mpaka database salama iunganishwe.</div>
+<section class="box"><h2>Usajili wa Abiria</h2><p class="muted">Jaza jina na namba ya simu ili kupata QR Code ya utambulisho wa majaribio.</p>
+<form id="form"><label for="name">Jina kamili</label><input id="name" required maxlength="80" autocomplete="name" placeholder="Mfano: Amina Juma"><label for="phone">Namba ya simu</label><input id="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="Mfano: 07XXXXXXXX"><button class="primary">Sajili abiria na tengeneza QR Code</button></form></section>
+<section class="box" id="result"><h2>QR Code ya Abiria</h2><div id="qrcode"></div><p id="details" class="muted"></p><p class="muted">QR hii ina ID ya kipekee tu, si jina wala namba ya simu.</p><button class="secondary" onclick="window.print()">Chapisha / Hifadhi PDF</button><button class="secondary" id="again">Sajili mwingine</button></section>
+<section class="box"><h2>Abiria kwenye simu hii</h2><p class="muted">Orodha ya majaribio kwenye browser hii pekee.</p><table><thead><tr><th>Jina</th><th>Simu</th><th>ID</th></tr></thead><tbody id="rows"><tr><td colspan="3">Bado hakuna usajili.</td></tr></tbody></table></section>
+</main><footer>BODA SALAMA TZ Â· Mmiliki na Mwanzilishi Â· Ada ya dereva TSh 20,000 kwa mwaka</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
+const KEY='bstz_demo_passengers';function people(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function render(){let a=people(),b=document.getElementById('rows');b.innerHTML='';if(!a.length){b.innerHTML='<tr><td colspan="3">Bado hakuna usajili.</td></tr>';return}a.slice().reverse().forEach(p=>{let tr=document.createElement('tr');[p.name,p.phone,p.id].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});b.appendChild(tr)})}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();let name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();let id='BSTZ-'+Math.random().toString(36).slice(2,10).toUpperCase();let a=people();a.push({name,phone,id});try{localStorage.setItem(KEY,JSON.stringify(a))}catch(err){alert('Hifadhi ya simu haipatikani.');return}document.getElementById('qrcode').innerHTML='';if(typeof QRCode==='undefined'){alert('QR haikupakia. Hakikisha internet ipo, kisha jaribu tena.');return}new QRCode(document.getElementById('qrcode'),{text:id,width:210,height:210,colorDark:'#092b62',colorLight:'#ffffff'});document.getElementById('details').textContent=name+' Â· '+phone+' Â· '+id;document.getElementById('result').style.display='block';render()});
+document.getElementById('again').onclick=()=>{document.getElementById('form').reset();document.getElementById('result').style.display='none'};render();
+</script></body></html>
